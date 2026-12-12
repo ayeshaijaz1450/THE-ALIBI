@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE ALIBI | Detective Investigation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Special+Elite&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">THE <span>ALIBI</span></div>
+  <div class="music-controls">
+    <span id="musicStatus">MUSIC OFF</span>
+    <button id="musicButton">♫ <span id="musicLabel">PLAY MUSIC</span></button>
+    <input id="soundVolume" type="range" min="0" max="100" value="75">
+    <span id="volumeValue">75%</span>
+  </div>
+</header>
+
+<main>
+<section class="screen active" id="intro">
+<div class="detective-room">
+  <div class="room-label"><span>POLICE INVESTIGATION UNIT</span><span>CONFIDENTIAL • EVIDENCE ARCHIVE 004</span></div>
+  <svg class="red-web" viewBox="0 0 1400 760" preserveAspectRatio="none">
+    <g fill="none" stroke="#a52b2b" stroke-width="2">
+      <path d="M80 100 L350 260 L600 100 L900 300 L1280 120"/>
+      <path d="M100 620 L350 260 L680 590 L900 300 L1300 650"/>
+      <path d="M80 100 L680 590 L1280 120"/>
+      <path d="M200 390 L600 100 L1100 500"/>
+      <path d="M350 260 L1100 500 L1280 120"/>
+      <path d="M100 620 L900 300 L1300 650"/>
+      <path d="M200 390 L680 590 L1100 500"/>
+      <path d="M80 100 L200 390 L100 620"/>
+    </g>
+    <g fill="#d34b3e"><circle cx="350" cy="260" r="5"/><circle cx="600" cy="100" r="5"/><circle cx="900" cy="300" r="5"/><circle cx="680" cy="590" r="5"/><circle cx="1100" cy="500" r="5"/></g>
+  </svg>
+  <div class="evidence-photo photo-one"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=500" alt="Abandoned location"><span>LOCATION 01 • FIELD EVIDENCE</span></div>
+  <div class="evidence-photo photo-two"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=500" alt="Night scene"><span>LAST KNOWN LOCATION</span></div>
+  <div class="evidence-photo photo-three"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=500" alt="Evidence records"><span>PERSONAL RECORDS</span></div>
+  <div class="evidence-photo photo-four"><img src="https://images.unsplash.com/photo-1501139083538-0139583c060f?w=500" alt="Clock"><span>TIME: 11:47 PM</span></div>
+  <div class="evidence-photo photo-five"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500" alt="Isolated road"><span>UNKNOWN ROUTE</span></div>
+  <div class="evidence-photo photo-six"><img src="https://images.unsplash.com/photo-1511497584788-876760111969?w=500" alt="Dark forest"><span>FIELD PHOTOGRAPH</span></div>
+  <div class="hand-note note-one"><span>WHO IS HE?</span><p>He leaves no witnesses. Only a symbol.</p><b>— CASE 001</b></div>
+  <div class="hand-note note-two"><span>11:47 PM</span><p>Why did every clock stop at the same time?</p></div>
+  <div class="hand-note note-three"><span>DO NOT TRUST</span><p>Everyone has a story. Someone is lying.</p></div>
+  <div class="hand-note note-four"><span>MISSING PERSON</span><p>Last seen. Never returned. No forced entry.</p></div>
+  <div class="hand-note note-five"><span>FOLLOW THE MONEY</span><p>Three shipments. One hidden identity.</p></div>
+  <div class="hand-note note-six"><span>IMPORTANT</span><p>Check the photographs again. Something is missing.</p></div>
+  <div class="hand-note note-seven"><span>THE PATTERN</span><p>Four cases. One truth buried beneath the evidence.</p></div>
+  <div class="newspaper news-one"><small>THE DAILY CHRONICLE</small><strong>ANOTHER WOMAN REPORTED MISSING</strong><p>Police continue investigating a disturbing series of disappearances.</p></div>
+  <div class="newspaper news-two"><small>PORT CITY NEWS</small><strong>MYSTERY CARGO SHIPMENTS</strong><p>Authorities discover irregularities in confidential shipping records.</p></div>
+  <div class="newspaper news-three"><small>THE EVENING POST</small><strong>BUSINESSMAN VANISHES</strong><p>Locked mansion raises questions after an unexplained disappearance.</p></div>
+  <div class="red-mark mark-one">?</div><div class="red-mark mark-two">!</div><div class="red-mark mark-three">X</div>
+  <div class="main-title-area">
+    <p class="top-secret">CLASSIFIED INVESTIGATION FILES</p>
+    <div class="title-symbol">A</div>
+    <h1>THE <span>ALIBI</span></h1>
+    <div class="title-line"></div>
+    <p class="main-tagline">EVERY SUSPECT HAS A STORY.<br>EVERY STORY HIDES A SECRET.</p>
+    <button class="enter-investigation" id="enterButton">ENTER THE INVESTIGATION <span>→</span></button>
+    <div class="case-index"><span>FOUR CASES</span><span>COUNTLESS CLUES</span><span>ONE TRUTH</span></div>
+  </div>
+  <div class="board-stamp">TOP<br>SECRET</div>
+  <div class="board-bottom"><span>OBSERVE EVERYTHING</span><span>TRUST NO ONE</span><span>THE TRUTH IS WAITING</span></div>
+</div>
+</section>
+
+<section id="dashboard" class="screen">
+  <div class="page-wrap">
+    <div class="section-kicker">DEPARTMENT OF CRIMINAL INVESTIGATION</div>
+    <h2>CASE <span>ARCHIVE</span></h2>
+    <p class="section-description">Select a classified file to begin your investigation.</p>
+    <div class="case-grid" id="caseGrid"></div>
+    <button id="backIntro" class="secondary-button">← BACK TO OFFICE</button>
+  </div>
+</section>
+
+<section id="briefingScreen" class="screen">
+  <div class="page-wrap narrow">
+    <div class="section-kicker" id="briefingNumber">CONFIDENTIAL FILE</div>
+    <h2 id="briefingTitle">CASE TITLE</h2>
+    <div class="paper-panel">
+      <span id="briefingType"></span>
+      <p id="briefingStory"></p>
+      <div class="briefing-footer"><span id="briefingClass"></span><span id="briefingDifficulty"></span></div>
+    </div>
+    <button id="beginInvestigation" class="primary-button">ENTER 3D CRIME SCENE</button>
+    <button id="backCases" class="secondary-button">← CASE ARCHIVE</button>
+  </div>
+</section>
+
+<section id="crimeSceneScreen" class="screen game-screen">
+  <div class="game-heading">
+    <div><div class="section-kicker">FIELD INVESTIGATION / 01</div><h2 id="sceneTitle">CRIME SCENE</h2><p id="sceneIntro" class="section-description"></p></div>
+    <div class="scene-status"><span class="live-dot"></span> LIVE SCENE</div>
+  </div>
+  <div class="game-layout">
+    <div class="world-frame" id="sceneBackground">
+      <div id="threeWorld"></div>
+      <div class="world-vignette"></div>
+      <div class="scene-overlay"><span>RESTRICTED AREA • FIELD UNIT</span><span id="worldClock">23:47</span></div>
+      <div class="crosshair" id="crosshair"><i></i></div>
+      <div class="interact-prompt" id="interactPrompt">PRESS E TO EXAMINE</div>
+      <div class="walk-help" id="walkHelp">WASD MOVE · MOUSE LOOK · SHIFT RUN · E INTERACT · ESC RELEASE</div>
+      <div class="world-bottom"><span id="worldLocation">LOCATION: UNKNOWN</span><span id="worldMode">EXPLORATION MODE</span></div>
+    </div>
+    <aside class="scene-sidebar">
+      <div class="sidebar-heading">FIELD NOTES <span id="clueCount">0 / 4</span></div>
+      <div class="progress-track"><div id="progressFill"></div></div>
+      <div id="evidenceList" class="evidence-list"></div>
+      <div class="sidebar-tip">Search every corner. Some evidence is easy to miss.</div>
+      <button id="walkButton" class="primary-button full-button">START 3D WALKING</button>
+      <button id="continueToSuspects" class="primary-button full-button" disabled>CONTINUE TO INTERROGATION →</button>
+      <button id="sceneBack" class="secondary-button full-button">← CASE BRIEFING</button>
+    </aside>
+  </div>
+  <div id="hotspots" class="hotspots-hidden"></div>
+</section>
+
+<section id="suspectsScreen" class="screen">
+  <div class="page-wrap">
+    <div class="section-kicker">INTERROGATION ROOM / 02</div>
+    <h2>THE <span>SUSPECTS</span></h2>
+    <p id="interviewProgress" class="section-description"></p>
+    <div class="interrogation-layout">
+      <div id="suspectList" class="suspect-list"></div>
+      <div class="interview-panel">
+        <div class="interview-label">SUBJECT UNDER INTERROGATION</div>
+        <h3 id="suspectName"></h3><p id="suspectRole"></p>
+        <div id="dialogueBox" class="dialogue-box"></div>
+        <div id="questionList" class="question-list"></div>
+        <button id="nextSuspect" class="secondary-button">NEXT SUSPECT →</button>
+      </div>
+    </div>
+    <div class="action-row">
+      <button id="goToBoard" class="secondary-button">VIEW EVIDENCE BOARD</button>
+      <button id="goToAccusation" class="primary-button">MAKE ACCUSATION →</button>
+    </div>
+    <button id="suspectsBack" class="secondary-button">← CRIME SCENE</button>
+  </div>
+</section>
+
+<section id="boardScreen" class="screen">
+  <div class="page-wrap">
+    <div class="section-kicker">INVESTIGATION WALL / 03</div>
+    <h2>CONNECT THE <span>TRUTH</span></h2>
+    <p class="section-description">Every clue matters. Review the evidence before making your decision.</p>
+    <div id="evidenceWall" class="evidence-wall"></div>
+    <button id="boardAccuse" class="primary-button">MAKE FINAL ACCUSATION</button>
+    <button id="boardBack" class="secondary-button">← INTERROGATION</button>
+  </div>
+</section>
+
+<section id="accusationScreen" class="screen">
+  <div class="page-wrap narrow">
+    <div class="section-kicker">FINAL INVESTIGATION REPORT</div>
+    <h2>WHO IS THE <span>CULPRIT?</span></h2>
+    <p class="section-description">Study the evidence. Choose carefully.</p>
+    <div id="accusationOptions" class="accusation-options"></div>
+    <label for="reason">YOUR REASONING</label>
+    <textarea id="reason" rows="5" placeholder="Explain which evidence exposed the culprit..."></textarea>
+    <button id="submitAccusation" class="primary-button">SUBMIT FINAL VERDICT</button>
+    <button id="accusationBack" class="secondary-button">← EVIDENCE BOARD</button>
+  </div>
+</section>
+
+<section id="resultScreen" class="screen">
+  <div class="page-wrap narrow result-wrap">
+    <div id="resultSymbol" class="result-symbol">✓</div>
+    <div class="section-kicker">INVESTIGATION CONCLUDED</div>
+    <h2 id="resultTitle">CASE SOLVED</h2>
+    <p id="resultMessage"></p>
+    <div id="resultReveal" class="paper-panel"></div>
+    <button id="returnArchive" class="primary-button">RETURN TO ARCHIVE</button>
+  </div>
+</section>
+</main>
+
+<div id="toast"></div>
+<div id="musicPlayer" class="music-player">
+  <div class="music-player-head"><span>THE ALIBI • OFFICIAL SOUNDTRACK</span><button id="closeMusic">×</button></div>
+  <iframe id="youtubeMusic" title="Mystery soundtrack" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>Music playback is provided by YouTube. If embedding is disabled for this video, open it directly on YouTube.</p>
+  <a href="https://www.youtube.com/watch?v=sJfgTH39OCA" target="_blank" rel="noopener">OPEN TRACK ON YOUTUBE ↗</a>
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
